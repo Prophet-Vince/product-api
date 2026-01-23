@@ -1,7 +1,11 @@
 const express = require('express');
-const { v4: uuidv4 } = require('uuid');
+const Product = require("./models/Product");
+
 
 require("dotenv").config();
+
+const connectDB = require("./config/db");
+connectDB();
 
 
 const app = express();
@@ -9,11 +13,10 @@ app.use(express.json());
 const PORT = process.env.PORT || 5000;
 
 // Auth routes
-app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/auth", require("./routes/authRoute"));
+app.use("/api/products", require("./routes/productRoute"));
 
 
-// In-memory storage
-let products = [];
 
 // Create a new product
 app.post('/products', (req, res) => {
