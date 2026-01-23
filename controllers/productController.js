@@ -13,6 +13,7 @@ exports.createProduct = async (req, res) => {
         name,
         price,
         description,
+        imageUrl: req.file ? req.file.path : null, // CLOUDINARY URL
         createdBy: req.user.id,
     });
 

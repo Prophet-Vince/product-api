@@ -15,6 +15,7 @@ const PORT = process.env.PORT || 5000;
 // Auth routes
 app.use("/api/auth", require("./routes/authRoute"));
 app.use("/api/products", require("./routes/productRoute"));
+app.use("/api/todos", require("./routes/todoRoutes"));
 
 
 
